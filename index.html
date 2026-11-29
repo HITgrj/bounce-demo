@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圆筒与小球碰撞实验</title><style>body{font:16px system-ui,sans-serif;background:#f4f6fa;color:#182333;margin:auto;max-width:760px;padding:18px}section{background:white;border:1px solid #dce2eb;border-radius:14px;padding:16px;margin:12px 0}svg{width:100%;display:block}input{width:100%}button{padding:10px 18px;margin:5px;border:1px solid #bbc7d6;border-radius:8px;background:white;color:#182333}small{color:#536378}h1{font-size:24px}*{box-sizing:border-box}h2{font-size:19px;margin:0 0 8px}h3{font-size:17px;margin:16px 0 6px}p,li{line-height:1.65}li+li{margin-top:7px}.hint{color:#536378}input[type=range]{height:32px;accent-color:#2563eb;touch-action:pan-y} 
+/* Worked equations are typeset locally so the page remains a single HTML file. */
+.solution h3{margin:24px 0 8px}
+.math-sheet{
+  margin:12px 0 16px;padding:12px 14px;background:#fffcf2;
+  border:1px solid #e9ddbd;border-left:3px solid #d8a851;border-radius:10px;
+  color:#253b56;font:clamp(18px,4.8vw,25px)/1.35 'Cambria Math',Cambria,'Times New Roman',serif;
+  overflow-wrap:anywhere;
+}
+.math-align{
+  display:grid;grid-template-columns:max-content max-content minmax(0,1fr);
+  align-items:center;column-gap:.33em;row-gap:.26em;margin:0;
+}
+.math-row{display:contents}
+.math-left{text-align:right}
+.math-equals{color:#566884}
+.math-sheet i{font-style:italic}
+.math-sheet sub,.math-sheet sup{font-size:.65em;line-height:0}
+.math-frac{
+  display:inline-grid;vertical-align:middle;grid-template-rows:auto auto;
+  margin:0 .09em;text-align:center;line-height:1.05;white-space:nowrap;
+}
+.math-frac>span{padding:.06em .16em}
+.math-frac>span+span{border-top:1px solid currentColor;padding-top:.11em}
+.math-radical{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap}
+.math-radical>span:first-child{font-size:1.57em;line-height:1}
+.math-radical>span+span{border-top:1px solid currentColor;padding:.12em .16em .06em .06em}
+.math-result{font-weight:700;background:linear-gradient(transparent 70%,#f3dda1 70% 96%,transparent 96%)}
+.math-pair+.math-pair{margin-top:.45em;padding-top:.45em;border-top:1px solid #e9ddbd}
+@media(max-width:380px){.math-sheet{padding:10px 9px}.math-align{column-gap:.25em}}
+
+</style><h1>圆筒与小球碰撞实验</h1><section aria-labelledby="problem-heading">
+  <h2 id="problem-heading">题目条件</h2>
+  <p>竖直圆筒长 <i>L</i>，筒顶初始高度为 2<i>L</i>。小球初始高度为 16<i>L</i>。两者同时由静止释放，此后均只在重力作用下做竖直运动。圆筒触地后以原速率反弹，小球每次触地后以碰前速率的一半反弹，碰撞时间忽略。</p>
+  <p>小球与筒顶等高时计数一次，含瞬时等高但未穿越的情形。求一共计数几次。</p>
+</section>
+<p class="hint">拖动滑块观察运动，或点击「下次计数」跳到下一个等高时刻。</p><section><svg id="scene" viewBox="0 0 340 360"></svg><input id="slider" type="range" min="0" max="12" step="0.005" value="0" aria-label="时间"><button id="play">播放</button><button id="reset">重置</button><button id="next">下次计数</button><p id="stats"></p></section><section><h3>高度—时间曲线</h3><svg id="chart" viewBox="0 0 340 240"></svg><small>橙色：小球；蓝色：圆筒顶部；红点：计数事件。</small></section><section class="solution" aria-labelledby="solution-heading">
+  <h2 id="solution-heading">完整解题过程</h2>
+
+  <h3>1. 先写出两者的高度</h3>
+  <p>以地面为高度零点。把从静止下落 <i>L</i> 的时间记为 <i>t</i><sub>0</sub>，用 τ 表示经过了多少个 <i>t</i><sub>0</sub>。把小球和筒顶的高度分别除以 <i>L</i>，记作 <i>H</i><sub>球</sub> 和 <i>H</i><sub>筒</sub>。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>t</i><sub>0</sub></span><span class="math-equals">=</span><span><span class="math-radical"><span>√</span><span><span class="math-frac"><span>2<i>L</i></span><span><i>g</i></span></span></span></span></span></div>
+      <div class="math-row"><span class="math-left">τ</span><span class="math-equals">=</span><span><span class="math-frac"><span><i>t</i></span><span><i>t</i><sub>0</sub></span></span></span></div>
+    </div>
+  </div>
+  <p>圆筒下缘初始离地 <i>L</i>，所以 τ = 1 时首次触地。每次都以原速率反弹，筒顶便在 τ = 0、2、4、6、… 时达到最高点 2<i>L</i>，在 τ = 1、3、5、7、… 时降至 <i>L</i>。若某段最高点在 τ = <i>a</i>，自由落体公式给出这段的筒顶高度。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>H</i><sub>筒</sub></span><span class="math-equals">=</span><span>2 − (τ − <i>a</i>)<sup>2</sup></span></div>
+    </div>
+  </div>
+  <p>小球从 16<i>L</i> 高处下落，第一次落地时 τ = 4。每次反弹速率只有碰前的一半。反弹高度与起跳速率的平方成正比，因此每次只弹到上一次最高高度的 1/4。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>H</i><sub>球</sub></span><span class="math-equals">=</span><span>16 − τ<sup>2</sup></span></div>
+    </div>
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>h</i><sub>最高</sub></span><span class="math-equals">=</span><span><span class="math-frac"><span><i>v</i><sub>0</sub><sup>2</sup></span><span>2<i>g</i></span></span></span></div>
+    </div>
+  </div>
+  <p>前两次反弹的最高高度分别为 4<i>L</i>、<i>L</i>。接下来只需分段看小球何时与筒顶等高。</p>
+
+  <h3>2. 小球第一次落地前</h3>
+  <p>τ ≤ 3 时，小球至少在 7<i>L</i> 高处，筒顶至多在 2<i>L</i> 高处。到 3 ≤ τ ≤ 4 时，筒顶向最高点 τ = 4 上升，令两者的高度式相等。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left">16 − τ<sup>2</sup></span><span class="math-equals">=</span><span>2 − (τ − 4)<sup>2</sup></span></div>
+      <div class="math-row"><span class="math-left">8τ</span><span class="math-equals">=</span><span>30</span></div>
+      <div class="math-row"><span class="math-left">τ</span><span class="math-equals">=</span><span><strong class="math-result">3.75</strong></span></div>
+    </div>
+  </div>
+  <p>τ = 3.75 落在这一段内，计数一次。</p>
+
+  <h3>3. 小球第一次反弹后</h3>
+  <p>小球从 τ = 4 起跳，经过 2 个时间单位到达 4<i>L</i> 的最高点，随后再经过 2 个时间单位落地。因此最高点在 τ = 6，落地在 τ = 8。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>H</i><sub>球</sub></span><span class="math-equals">=</span><span>4 − (τ − 6)<sup>2</sup></span></div>
+    </div>
+  </div>
+  <p><strong>4 ≤ τ ≤ 5。</strong> 筒顶最高点对应 τ = 4。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left">4 − (τ − 6)<sup>2</sup></span><span class="math-equals">=</span><span>2 − (τ − 4)<sup>2</sup></span></div>
+      <div class="math-row"><span class="math-left">4τ</span><span class="math-equals">=</span><span>18</span></div>
+      <div class="math-row"><span class="math-left">τ</span><span class="math-equals">=</span><span><strong class="math-result">4.5</strong></span></div>
+    </div>
+  </div>
+  <p><strong>5 ≤ τ ≤ 7。</strong> 筒顶和小球的最高点都对应 τ = 6。两条高度式的平方项相同，相减恒为 2，小球始终比筒顶高 2<i>L</i>。</p>
+  <p><strong>7 ≤ τ ≤ 8。</strong> 筒顶最高点对应 τ = 8。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left">4 − (τ − 6)<sup>2</sup></span><span class="math-equals">=</span><span>2 − (τ − 8)<sup>2</sup></span></div>
+      <div class="math-row"><span class="math-left">4τ</span><span class="math-equals">=</span><span>30</span></div>
+      <div class="math-row"><span class="math-left">τ</span><span class="math-equals">=</span><span><strong class="math-result">7.5</strong></span></div>
+    </div>
+  </div>
+  <p>两个根都落在各自的时间段内，再计数两次。</p>
+
+  <h3>4. 小球第二次反弹及以后</h3>
+  <p>小球在 τ = 8 起跳，经过 1 个时间单位到达最高点，所以在 τ = 9 达到 <i>L</i>。同一时刻，筒顶刚好降到最低高度 <i>L</i>。</p>
+  <div class="math-sheet">
+    <div class="math-align math-pair">
+      <div class="math-row"><span class="math-left"><i>H</i><sub>球</sub>(9)</span><span class="math-equals">=</span><span><i>H</i><sub>筒</sub>(9) = <strong class="math-result">1</strong></span></div>
+    </div>
+  </div>
+  <p>这一段只在最高点等高，仍计数一次。第三次反弹的最高高度只有 <i>L</i>/4，之后更低，始终够不到筒顶。</p>
+  <p><strong>共计数 4 次，分别发生在 τ = 3.75、4.5、7.5、9。</strong></p>
+</section><script>const $=id=>document.getElementById(id), events=[3.75,4.5,7.5,9];function C(t){return 2-Math.pow(t-2*Math.floor((t+1)/2),2)}function B(t){if(t<=4)return 16-t*t;let s=4,d=4;while(d>1e-8&&t>s+d){s+=d;d/=2}if(t>=12)return 0;return Math.max(0,(t-s)*(d-t+s))}const X=t=>35+t*24,Y=h=>205-h*10.5;function path(fn){let p='';for(let i=0;i<=2400;i++){let t=i/200;p+=(i?'L':'M')+X(t).toFixed(2)+' '+Y(fn(t)).toFixed(2)}return p}let base='<path d="M35 20V205H325" fill="none" stroke="#8794a6"/>';for(let h=0;h<=16;h+=4)base+=`<path d="M35 ${Y(h)}H325" stroke="#e1e7ef"/><text x="8" y="${Y(h)+4}" font-size="10">${h}L</text>`;for(let t=0;t<=12;t+=2)base+=`<text x="${X(t)}" y="222" font-size="10" text-anchor="middle">${t}</text>`;base+=`<path d="${path(B)}" fill="none" stroke="#d97706" stroke-width="2"/><path d="${path(C)}" fill="none" stroke="#2563eb" stroke-width="2"/>`;for(let t of events)base+=`<circle cx="${X(t)}" cy="${Y(B(t))}" r="3.4" fill="#dc2626"/>`;let timer=null;function render(){let t=+$('slider').value,c=C(t),b=B(t), y=h=>330-h*18;let s='<path d="M25 330H315" stroke="#475569" stroke-width="2"/><path d="M170 35V330" stroke="#b8c4d5" stroke-dasharray="4 4"/>';for(let h=0;h<=16;h+=2)s+=`<text x="45" y="${y(h)+4}" font-size="11" fill="#64748b">${h}L</text><path d="M80 ${y(h)}H94" stroke="#94a3b8"/>`;s+=`<rect x="145" y="${y(c)}" width="50" height="18" fill="#dbeafe" fill-opacity=".65" stroke="#2563eb"/><ellipse cx="170" cy="${y(c)}" rx="25" ry="5" fill="none" stroke="#2563eb"/><circle cx="170" cy="${y(b)}" r="6" fill="#d97706"/><text x="205" y="${y(c)+4}" font-size="11" fill="#2563eb">计时器</text>`;$('scene').innerHTML=s;$('chart').innerHTML=base+`<path d="M${X(t)} 20V205" stroke="#475569" stroke-dasharray="3 3"/>`;$('stats').textContent=`τ = ${t.toFixed(3)}　小球 ${b.toFixed(3)}L　筒顶 ${c.toFixed(3)}L　计数 ${events.filter(e=>e<=t+1e-8).length} 次`;}function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}$('slider').oninput=render;$('play').onclick=()=>{if(timer){stop();return}if(+$('slider').value>=12)$('slider').value=0;$('play').textContent='暂停';timer=setInterval(()=>{let t=Math.min(12,+$('slider').value+.02);$('slider').value=t;render();if(t>=12)stop()},35)};$('reset').onclick=()=>{stop();$('slider').value=0;render()};$('next').onclick=()=>{stop();$('slider').value=events.find(e=>e>+$('slider').value+1e-6)??12;render()};render();</script></html>
